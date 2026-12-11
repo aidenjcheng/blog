@@ -56,7 +56,10 @@ function PlaygroundSelect<Value extends string>({
   );
 }
 
-const variantOptions = thumbnailVariants.map((value) => ({ value, label: value }));
+const variantOptions = thumbnailVariants.map((value) => ({
+  value,
+  label: value,
+}));
 const iconOptions = (Object.keys(thumbnailIcons) as ThumbnailConfig["icon"][]).map((value) => ({ value, label: value }));
 const colorOptions = [...thumbnailColors, ...(Object.keys(thumbnailBrandColors) as (keyof typeof thumbnailBrandColors)[])].map((value) => ({
   value,

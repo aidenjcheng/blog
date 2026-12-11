@@ -1,9 +1,10 @@
 "use client";
 
-import { cn } from "@/lib/utils";
-import { Select as SelectPrimitive } from "@base-ui/react/select";
 import type * as React from "react";
 
+import { cn } from "@/lib/utils";
+
+import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 
 // shadcn/ui Base UI Select, adapted to the app's Tailwind 3 and Radix tokens.

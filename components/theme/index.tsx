@@ -15,11 +15,6 @@ export const AppThemeSwitcher = () => {
 
   const transitionTheme = useCallback((callback: () => void) => {
     const root = document.documentElement;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      root.classList.remove("transitioning");
-      callback();
-      return;
-    }
     root.classList.add("transitioning");
     void root.offsetHeight;
     callback();
@@ -58,7 +53,7 @@ export const AppThemeSwitcher = () => {
           aria-label={`Use ${label} theme`}
           aria-pressed={active}
           className={cn(
-            "flex size-10 items-center justify-center rounded-[4px] transition-[background-color,color,opacity,transform] duration-150 ease-out hover:opacity-75 motion-safe:active:scale-[0.96] motion-reduce:transition-none",
+            "flex h-6 w-6 items-center justify-center rounded-[4px] transition-all hover:opacity-50",
             active ? "bg-background text-foreground" : "",
           )}
         >

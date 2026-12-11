@@ -29,11 +29,12 @@ export const Layout = ({ post, route }: Props) => {
   const posts = getPosts(route);
   const readingTime = estimateReadingTime(post.content);
   const imageTransitionName = `project-image-${post.slug}`;
+  const showThumbnail = route === "projects" || Boolean(post.media?.thumbnail || post.media?.image);
 
   return (
     <React.Fragment>
       <ArticleScrollTop slug={post.slug} />
-      {route === "projects" &&
+      {showThumbnail &&
         (post.media?.thumbnail ? (
           <Thumbnail {...post.media.thumbnail} className="my-6" label={`${post.title} thumbnail`} style={{ viewTransitionName: imageTransitionName }} />
         ) : post.media?.image ? (

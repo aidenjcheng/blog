@@ -1,5 +1,6 @@
-import { describe, expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
+
+import { describe, expect, test } from "bun:test";
 import * as radixColors from "@radix-ui/colors";
 import { compileMDX } from "next-mdx-remote/rsc";
 import { AppRouterContext } from "next/dist/shared/lib/app-router-context.shared-runtime";
@@ -28,7 +29,12 @@ describe("thumbnail settings in MDX", () => {
   });
 
   test("accepts explicit style and squircle overrides", () => {
-    const settings = { icon: "eye.fill", color: "pink", variant: "solid", squircle: true };
+    const settings = {
+      icon: "eye.fill",
+      color: "pink",
+      variant: "solid",
+      squircle: true,
+    };
     expect(parseThumbnail(settings)).toEqual(settings);
   });
 
@@ -44,7 +50,9 @@ describe("thumbnail settings in MDX", () => {
   });
 
   test("renders actual thumbnail components inside MDX", async () => {
-    const element = MDX({ source: '<Thumbnail icon="spotify" color="green" variant="solid" label="MDX thumbnail" />\n\n<ThumbnailPlayground />' });
+    const element = MDX({
+      source: '<Thumbnail icon="spotify" color="green" variant="solid" label="MDX thumbnail" />\n\n<ThumbnailPlayground />',
+    });
     const { content } = await compileMDX(element.props);
     const html = renderToStaticMarkup(content);
     expect(html).toContain('aria-label="MDX thumbnail"');
@@ -125,9 +133,11 @@ describe("thumbnail designs", () => {
     expect(html).not.toContain("var(--spotify-");
   });
 
-  test("all homepage thumbnails now use solid backgrounds", () => {
+  test("configured homepage thumbnails use solid backgrounds as projects are added", () => {
     const html = renderToStaticMarkup(createElement(AppRouterContext.Provider, { value: {} }, createElement(Home)));
-    expect(html.match(/data-variant="solid"/g)).toHaveLength(6);
+    const thumbnails = [...getPosts("projects"), ...getPosts("engineering-projects")].filter((post) => post.media?.thumbnail);
+    expect(thumbnails.length).toBeGreaterThan(0);
+    expect(html.match(/data-variant="solid"/g)).toHaveLength(thumbnails.length);
     expect(html).not.toContain('data-variant="faded"');
     expect(html).not.toContain("data-squircle");
   });
@@ -161,7 +171,11 @@ describe("thumbnail designs", () => {
         createElement(
           AppRouterContext.Provider,
           { value: {} },
-          createElement(ProjectThumbnailList, { category: "projects", projects: posts, showHeader: true }),
+          createElement(ProjectThumbnailList, {
+            category: "projects",
+            projects: posts,
+            showHeader: true,
+          }),
         ),
       );
     const html = renderList(projects);

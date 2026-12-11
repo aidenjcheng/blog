@@ -50,7 +50,9 @@ export type ThumbnailConfig = {
 };
 
 // Change this once to try a design across every project that omits variant.
-export const thumbnailDefaults: { variant: NonNullable<ThumbnailConfig["variant"]> } = { variant: "solid" };
+export const thumbnailDefaults: {
+  variant: NonNullable<ThumbnailConfig["variant"]>;
+} = { variant: "solid" };
 
 export function parseThumbnail(value: unknown): ThumbnailConfig {
   if (!value || typeof value !== "object" || Array.isArray(value)) {
