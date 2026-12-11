@@ -1,0 +1,38 @@
+---
+title: "Thumbnail variants"
+summary: "Try thumbnail styles, colors, and icons."
+time:
+  created: "2026-12-10T00:00:00.000Z"
+  updated: "2026-12-10T00:00:00.000Z"
+---
+
+<ThumbnailPlayground />
+
+## Set a project's thumbnail
+
+In the project's frontmatter, use `media.thumbnail` instead of `media.image`:
+
+```yaml
+media:
+  thumbnail:
+    icon: spotify
+    color: green
+    variant: faded
+    squircle: true
+```
+
+`variant` and `squircle` are optional. The default style is `solid` and lives in `lib/thumbnail.ts`, so you can change every project at once. A project's `variant` overrides that default. Faded thumbnails use a page-colored squircle by default; solid thumbnails use a white icon without a squircle.
+
+Use `variant: faded` to try the tinted background design. Radix palettes follow the site's light or dark theme; Spotify's solid brand green stays fixed. Existing `media.image` thumbnails still work.
+
+## Use a component in MDX
+
+You can also add the actual component anywhere in an MDX page:
+
+```mdx
+<Thumbnail icon="spotify" color="spotify" variant="solid" />
+```
+
+<Thumbnail icon="spotify" color="spotify" variant="solid" />
+
+All 31 Radix palettes are available, including the gray scales, metallic colors, and bright colors. Use `color: spotify` for Spotify's brand green. The color menu shows each palette's actual swatch and follows the site's light or dark theme. The playground also lists every available icon. The SF Symbols keep their native bold, filled shapes.

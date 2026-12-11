@@ -8,6 +8,8 @@ import Link from "@/components/link";
 import { ImageComponent } from "@/components/mdx/image";
 import { PreviewComponent } from "@/components/mdx/preview";
 import { WallOfNames } from "@/components/mdx/wall-of-names";
+import { Thumbnail } from "@/components/thumbnail";
+import { ThumbnailPlayground } from "@/components/thumbnail/playground";
 import MDXVideo from "@/components/video";
 import { cn } from "@/lib/cn";
 
@@ -18,6 +20,8 @@ import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 
 const components: MDXComponents = {
+  Thumbnail,
+  ThumbnailPlayground,
   PreviewExample: () => {
     return (
       <div className="min- flex h-10 w-32 items-center justify-center rounded-lg border border-yellow-6 bg-yellow-3 text-yellow-11">
@@ -76,7 +80,7 @@ const components: MDXComponents = {
     }
     return <ol className={cn("mt-2 ml-2 list-decimal", className)} {...props} />;
   },
-  ul: ({ className, ...props }: React.HTMLAttributes<HTMLUListElement>) => <ul className={cn("mt-2 ml-2 list-disc", className)} {...props} />,
+  ul: ({ className, ...props }: React.HTMLAttributes<HTMLUListElement>) => <ul className={cn("ml-2 list-disc", className)} {...props} />,
   li: ({ className, children, ...props }: React.HTMLAttributes<HTMLLIElement>) => {
     if (props.id?.includes("user-content-fn-")) {
       return (

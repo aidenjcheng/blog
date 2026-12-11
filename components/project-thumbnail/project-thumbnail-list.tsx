@@ -2,6 +2,7 @@
 
 import type { Post } from "@/types";
 
+import { Thumbnail } from "@/components/thumbnail";
 import { Card, CardGroup } from "@/components/ui/card";
 import { formatter } from "@/lib/formatter";
 import { saveHomeScrollPosition } from "@/lib/home-scroll-position";
@@ -26,7 +27,10 @@ export const ProjectThumbnailList = ({ category, projects, showHeader }: Project
         <NextViewTransition href={`/${category}`} className="group flex w-full py-3">
           <div className="flex items-center gap-1">
             <p className="!mt-0">{category.split("-").join(" ")}</p>
-            <ChevronRight aria-hidden className="size-4 text-muted transition-transform duration-200 group-hover:translate-x-0.5" />
+            <ChevronRight
+              aria-hidden
+              className="size-4 text-muted transition-transform duration-200 motion-safe:group-hover:translate-x-0.5 motion-reduce:transition-none"
+            />
           </div>
         </NextViewTransition>
       )}
@@ -40,18 +44,20 @@ export const ProjectThumbnailList = ({ category, projects, showHeader }: Project
           return (
             <Card key={project.slug} href={`/${category}/${project.slug}`} label={project.title} onClick={saveHomeScrollPosition} className="!min-h-0 !pb-0">
               <div className="group flex flex-col gap-3">
-                {project.media?.image ? (
-                  <div className="relative aspect-video overflow-hidden rounded-base border border-border bg-gray-3" style={imageTransitionStyle}>
+                {project.media?.thumbnail ? (
+                  <Thumbnail {...project.media.thumbnail} style={imageTransitionStyle} />
+                ) : project.media?.image ? (
+                  <div className="relative aspect-video overflow-hidden rounded-base bg-gray-3" style={imageTransitionStyle}>
                     <Image
                       src={project.media.image}
                       alt=""
                       fill
                       sizes="(min-width: 640px) 50vw, 100vw"
-                      className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                      className="object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.02] motion-reduce:transition-none"
                     />
                   </div>
                 ) : (
-                  <div aria-hidden className="aspect-video rounded-base border border-border bg-gray-3" style={imageTransitionStyle} />
+                  <div aria-hidden className="aspect-video rounded-base bg-gray-3" style={imageTransitionStyle} />
                 )}
                 <div>
                   <div className="flex justify-between">

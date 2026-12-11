@@ -1,0 +1,44 @@
+.thumbnail {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.thumbnail[data-variant="faded"] {
+  color: var(--thumbnail-color);
+  background: var(--thumbnail-soft);
+}
+
+.thumbnail[data-variant="solid"] {
+  color: white;
+  background: var(--thumbnail-solid);
+}
+
+.thumbnail-frame {
+  display: grid;
+  place-items: center;
+  width: 17.333%;
+  aspect-ratio: 1;
+}
+
+.thumbnail[data-squircle] .thumbnail-frame {
+  background: var(--bg);
+}
+
+.thumbnail[data-variant="solid"][data-squircle] {
+  color: var(--thumbnail-color);
+}
+
+.thumbnail-icon {
+  display: block;
+  width: 54%;
+  height: 54%;
+  background: currentcolor;
+  mask-image: var(--thumbnail-icon);
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}

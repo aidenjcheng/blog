@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
-  <title>Navigation arrow on blue</title>
-  <path fill="#325CC7" d="M0 0h1200v675H0z"/>
-  <g transform="translate(540 277.5) scale(5)" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="m12 3 8 18-8-4-8 4 8-18Z"/>
-  </g>
-</svg>

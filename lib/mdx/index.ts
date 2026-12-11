@@ -1,5 +1,7 @@
 import type { Post } from "@/types/post";
 
+import { parseThumbnail } from "@/lib/thumbnail";
+
 import { readFileSync, readdirSync } from "node:fs";
 import { basename, extname, join } from "node:path";
 
@@ -9,6 +11,9 @@ function readFile(filePath: string): Post | null {
   try {
     const rawContent = readFileSync(filePath, "utf-8");
     const { data, content } = matter(rawContent);
+    if (data.media?.thumbnail !== undefined) {
+      data.media.thumbnail = parseThumbnail(data.media.thumbnail);
+    }
 
     const slug = basename(filePath, extname(filePath));
 

@@ -4,6 +4,7 @@ import MDXImage from "@/components/image";
 import { TableOfContents } from "@/components/on-this-page";
 import { PostNavigation } from "@/components/post-navigation";
 import { ArticleScrollTop } from "@/components/scroll-restoration";
+import { Thumbnail } from "@/components/thumbnail";
 import { formatter } from "@/lib/formatter";
 import { getPosts } from "@/lib/mdx";
 import { estimateReadingTime } from "@/lib/reading-time";
@@ -33,10 +34,12 @@ export const Layout = ({ post, route }: Props) => {
     <React.Fragment>
       <ArticleScrollTop slug={post.slug} />
       {route === "projects" &&
-        (post.media?.image ? (
-          <MDXImage src={post.media.image} alt={`${post.title} thumbnail`} viewTransitionName={imageTransitionName} />
+        (post.media?.thumbnail ? (
+          <Thumbnail {...post.media.thumbnail} className="my-6" label={`${post.title} thumbnail`} style={{ viewTransitionName: imageTransitionName }} />
+        ) : post.media?.image ? (
+          <MDXImage src={post.media.image} alt={`${post.title} thumbnail`} viewTransitionName={imageTransitionName} bordered={false} />
         ) : (
-          <div aria-hidden className="my-6 aspect-video rounded-base border border-border bg-gray-3" style={{ viewTransitionName: imageTransitionName }} />
+          <div aria-hidden className="my-6 aspect-video rounded-base bg-gray-3" style={{ viewTransitionName: imageTransitionName }} />
         ))}
       <div className="mt-10 flex flex-col">
         <div>

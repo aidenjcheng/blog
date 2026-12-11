@@ -1,3 +1,5 @@
+import type { ThumbnailConfig } from "@/lib/thumbnail";
+
 export type Post = {
   title: string;
   slug: string;
@@ -17,6 +19,7 @@ export type Post = {
   };
 
   media?: {
+    thumbnail?: ThumbnailConfig;
     image?: string;
     video?: string;
     audio?: string;

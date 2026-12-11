@@ -4,7 +4,7 @@ import { formatter } from "@/lib/formatter";
 import { getPosts } from "@/lib/mdx";
 
 const Spacer = () => <div style={{ marginTop: "24px" }} />;
-const contentRoutes = ["examples", "projects", "thoughts", "wall"];
+const contentRoutes = ["examples", "projects", "engineering-projects", "thoughts", "wall"];
 
 export default function Home() {
   const lastUpdated = contentRoutes
@@ -32,6 +32,8 @@ export default function Home() {
         {/*<Category category="projects" />
         <Category category="thoughts" />*/}
         <ProjectThumbnail category="projects" />
+        <Spacer />
+        <ProjectThumbnail category="engineering-projects" />
 
         <Spacer />
         <Footer />

@@ -3,6 +3,7 @@
 import type { ImageProps } from "next/image";
 
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { cn } from "@/lib/cn";
 
 import { X } from "lucide-react";
 import { MotionConfig } from "motion/react";
@@ -18,15 +19,17 @@ interface MDXImageProps extends Omit<ImageProps, "src"> {
   alt: string;
   caption?: string;
   viewTransitionName?: string;
+  bordered?: boolean;
 }
 
-export default function MDXImage({ caption, alt, src, viewTransitionName, ...props }: MDXImageProps) {
+export default function MDXImage({ caption, alt, src, viewTransitionName, bordered = true, ...props }: MDXImageProps) {
   const [isOpen, setIsOpen] = useState(false);
   const uniqueId = src.replace(/[^a-zA-Z0-9]/g, "");
 
   return (
     <div className="my-6 flex flex-col justify-end gap-2">
       <MotionConfig
+        reducedMotion="user"
         transition={{
           type: "spring",
           stiffness: 300,
@@ -42,7 +45,7 @@ export default function MDXImage({ caption, alt, src, viewTransitionName, ...pro
                 type="button"
                 aria-label={`Open image preview: ${alt}`}
                 layoutId={`image-preview-dialog${uniqueId}`}
-                className="relative w-full cursor-pointer overflow-hidden rounded-lg border border-border"
+                className={cn("relative w-full cursor-pointer overflow-hidden rounded-lg", bordered && "border border-border")}
                 style={{ viewTransitionName }}
                 whileHover={{ scale: 0.975, opacity: 0.9 }}
               />
@@ -64,7 +67,7 @@ export default function MDXImage({ caption, alt, src, viewTransitionName, ...pro
                   <button
                     type="button"
                     aria-label="Close dialog"
-                    className="absolute top-3 right-3 z-10 h-fit w-fit rounded-full border border-white/20 bg-white/20 p-[6px] backdrop-blur hover:bg-white/50 focus-visible:outline-none"
+                    className="absolute top-3 right-3 z-10 flex size-10 items-center justify-center rounded-full border border-white/20 bg-white/20 backdrop-blur transition-[background-color,transform] duration-150 hover:bg-white/50 focus-visible:ring-2 focus-visible:ring-white motion-safe:active:scale-[0.96] motion-reduce:transition-none"
                   />
                 }
               >

@@ -50,13 +50,19 @@ const buttonVariants = cva(
 interface ButtonProps extends useRender.ComponentProps<"button"> {
   variant?: VariantProps<typeof buttonVariants>["variant"];
   size?: VariantProps<typeof buttonVariants>["size"];
+  static?: boolean;
 }
 
-function Button({ className, variant, size, render, ...props }: ButtonProps) {
+function Button({ className, variant, size, render, static: isStatic = false, ...props }: ButtonProps) {
   const typeValue: React.ButtonHTMLAttributes<HTMLButtonElement>["type"] = render ? undefined : "button";
 
   const defaultProps = {
-    className: cn(buttonVariants({ className, size, variant })),
+    className: cn(
+      buttonVariants({ size, variant }),
+      "transition-[box-shadow,transform] duration-150 ease-out motion-reduce:transition-none",
+      !isStatic && "motion-safe:active:scale-[0.96]",
+      className,
+    ),
     "data-slot": "button",
     type: typeValue,
   };

@@ -1,24 +1,16 @@
-@import url("@radix-ui/colors/gray.css");
-@import url("@radix-ui/colors/gray-dark.css");
-@import url("@radix-ui/colors/gray-alpha.css");
-@import url("@radix-ui/colors/gray-dark-alpha.css");
-@import url("@radix-ui/colors/pink.css");
-@import url("@radix-ui/colors/pink-alpha.css");
-@import url("@radix-ui/colors/yellow.css");
-@import url("@radix-ui/colors/yellow-dark.css");
-@import url("@radix-ui/colors/blue.css");
-@import url("@radix-ui/colors/blue-dark.css");
-@import url("@radix-ui/colors/red.css");
-@import url("@radix-ui/colors/red-dark.css");
-@import url("@radix-ui/colors/yellow-alpha.css");
-@import url("@radix-ui/colors/black-alpha.css");
-@import url("@radix-ui/colors/white-alpha.css");
+@import url("./radix-colors.css");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   /*
   * We are using the Radix UI Colors package to generate a set of color variables that can be used in the project.
   * @see: https://colors.radix-ui.com/
@@ -82,9 +74,6 @@
   } */
 
   * {
-    --webkit-font-smoothing: antialiased;
-    --moz-osx-font-smoothing: grayscale;
-
     font-variant-ligatures: common-ligatures;
     text-wrap: pretty;
     text-rendering: optimizelegibility;
@@ -96,10 +85,20 @@
   }
 
   html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
     scrollbar-gutter: stable;
     scrollbar-width: thin;
-    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
   }
 
   html {
@@ -218,7 +217,7 @@
     h5:not(:first-child),
     h6:not(:first-child),
     blockquote:not(:first-child),
-    ul:not(:first-child),
+    /*ul:not(:first-child),*/
     ol:not(:first-child),
     pre:not(:first-child),
     figure:not(:first-child) {
